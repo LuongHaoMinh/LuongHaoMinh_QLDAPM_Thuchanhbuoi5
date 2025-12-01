@@ -1,0 +1,48 @@
+name: tuan_4
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.0.0 # Mình chỉnh lại cho phổ biến, 3.9.2 hơi lạ nhưng nếu máy bạn chạy được thì giữ nguyên
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # --- DỰ ÁN 2: THỜI TIẾT ---
+  http: ^1.2.0           # Gọi API
+  shared_preferences: ^2.2.2  # Lưu tên thành phố (Thiếu cái này)
+
+  # --- DỰ ÁN 3: MẠNG XÃ HỘI ---
+  provider: ^6.1.1       # Quản lý trạng thái
+  firebase_core: ^2.24.2
+  firebase_auth: ^4.16.0
+  cloud_firestore: ^4.14.0
+  firebase_storage: ^11.6.0   # Lưu ảnh lên Firebase (Thiếu cái này)
+  image_picker: ^1.0.7        # Chọn ảnh từ Gallery (Thiếu cái này)
+
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+  # Cần thêm dòng này thì đoạn code cấu hình icon ở dưới cùng mới chạy được
+  flutter_launcher_icons: ^0.13.1
+
+flutter:
+  uses-material-design: true
+
+  # Thêm phần này để dùng ảnh nội bộ (Dự án 1 & 3)
+  assets:
+    - assets/images/
+
+# Cấu hình icon app
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/icon.png"
+  min_sdk_android: 21
